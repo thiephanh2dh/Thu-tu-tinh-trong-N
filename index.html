@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>THỨ TỰ PHÉP TÍNH - TOÁN 6</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:700&display=swap">
+  <style>
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: linear-gradient(120deg, #f7b42c 0%, #fc575e 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .container {
+      background: rgba(255,255,255,0.9);
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+      max-width: 420px;
+      width: 98vw;
+      margin-top: 3vw;
+      padding: 2vw 3vw 2vw 3vw;
+      position: relative;
+    }
+    h1 {
+      font-size: 2.3em;
+      text-align: center;
+      color: #ff4f2f;
+      font-weight: bold;
+      margin-bottom: 4vw;
+      text-shadow: 2px 2px 0 rgba(255, 228, 137, 0.4);
+      letter-spacing: 1px;
+    }
+    .question-area {
+      font-size: 1.4em;
+      font-weight: bold;
+      margin-bottom: 2vw;
+      color: #2a2a67;
+      border-bottom: 2px solid #fd9;
+      padding-bottom: 1vw;
+    }
+    .options {
+      margin-bottom: 2vw;
+      display: flex;
+      flex-direction: column;
+      gap: 1vw;
+      align-items: stretch;
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      height: 48px;
+      width: 100%;
+      font-size: 1.15em;
+      font-weight: bold;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform .1s, box-shadow .1s, background .18s;
+      outline: none;
+      margin: 0;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(30, 30, 30, 0.09);
+      color: #234;
+      background: linear-gradient(90deg, #e0f7fa 0%, #b2ebf2 100%);
+    }
+    .option-btn:hover, .option-btn.selected {
+      box-shadow: 0 4px 14px rgba(30, 30, 30, 0.16);
+      border: 2px solid #2a2a67;
+      background: linear-gradient(90deg, #c8e6e6 0%, #b2ebf2 100%);
+      color: #1b2b40;
+    }
+    .stats {
+      font-size: 1.1em;
+      margin-bottom: 1vw;
+      background: #fff3e6;
+      border-radius: 10px;
+      padding: 1vw;
+      color: #2a2a67;
+    }
+    .timer {
+      font-size: 1.1em;
+      color: #ff4f2f;
+      margin-bottom: 2vw;
+      text-align: center;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 1vw;
+      margin-bottom: 1vw;
+      margin-top: 1vw;
+    }
+    .actions-row {
+      display: flex;
+      gap: 1vw;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .action-btn {
+      min-height: 48px;
+      height: 48px;
+      flex: 1 1 45%;
+      font-size: 1.12em;
+      font-weight: bold;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      outline: none;
+      margin: 0;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(30, 30, 30, 0.09);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: box-shadow .1s, background .18s;
+    }
+    #nextBtn      { background: linear-gradient(90deg, #ffb347 0%, #ffcc33 100%);}
+    #checkBtn     { background: linear-gradient(90deg, #6bd6ff 0%, #4f8cff 100%);}
+    #resetBtn     { background: linear-gradient(90deg, #b0ff92 0%, #62d26f 100%);}
+    #submitBtn    { background: linear-gradient(90deg, #ff96a7 0%, #ff4f75 100%);}
+    .action-btn:active, .action-btn:focus {
+      box-shadow: 0 4px 14px rgba(30, 30, 30, 0.16);
+      background: linear-gradient(90deg, #fdfeff 0%, #f7f7fc 100%);
+      color: #2a2a67;
+    }
+    .solution {
+      background: #e2eeff;
+      border-radius: 10px;
+      padding: 1vw;
+      font-size: 1.05em;
+      margin-bottom: 1vw;
+      color: #004a7c;
+      display: none;
+    }
+    .heart {
+      font-size: 2.2em;
+      color: #ff4f2f;
+      animation: heartBeat .7s;
+      display: inline-block;
+      vertical-align: middle;
+      position: relative;
+      z-index: 2;
+    }
+    .sadface {
+      font-size: 2.2em;
+      color: #888;
+      animation: faceShake .7s;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    @keyframes heartBeat {
+      0% { transform: scale(1);}
+      20% { transform: scale(1.3);}
+      50% { transform: scale(1);}
+      70% { transform: scale(1.2);}
+      100% { transform: scale(1);}
+    }
+    @keyframes faceShake {
+      0% { transform: rotate(0);}
+      20% { transform: rotate(-10deg);}
+      40% { transform: rotate(10deg);}
+      60% { transform: rotate(-8deg);}
+      80% { transform: rotate(8deg);}
+      100% { transform: rotate(0);}
+    }
+    /* Hiệu ứng tim bay lên mượt mà */
+    .flying-heart {
+      position: fixed;
+      left: 50%;
+      bottom: 120px;
+      font-size: 2.6em;
+      color: #ff4f2f;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 1;
+      filter: drop-shadow(0 2px 8px #fbb);
+      animation: heartFlyUp 1.6s cubic-bezier(0.38, 0.72, 0.49, 1.13);
+      will-change: transform, opacity;
+    }
+    @keyframes heartFlyUp {
+      0%   { opacity: 1; transform: translate(-50%,0) scale(1) rotate(-10deg);}
+      15%  { opacity: 1; transform: translate(-50%,-32px) scale(1.18) rotate(8deg);}
+      45%  { opacity: 1; transform: translate(-50%,-95px) scale(1.12) rotate(-6deg);}
+      70%  { opacity: 0.8; transform: translate(-50%,-140px) scale(0.9) rotate(7deg);}
+      100% { opacity: 0; transform: translate(-50%,-170px) scale(0.7) rotate(-10deg);}
+    }
+    .final-report {
+      background: #fffded;
+      border-radius: 12px;
+      padding: 2vw;
+      font-size: 1.15em;
+      color: #333;
+      margin-bottom: 1vw;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(255, 200, 0, .09);
+      display: none;
+    }
+    .copyright-footer {
+      text-align: center;
+      font-size: 0.95em;
+      color: #666;
+      margin-top: 2vw;
+      margin-bottom: 1vw;
+      font-style: italic;
+      letter-spacing: 0.5px;
+    }
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 1.5em;
+      }
+      .container {
+        padding: 2vw;
+      }
+      .question-area {
+        font-size: 1.1em;
+      }
+      .option-btn, .action-btn {
+        font-size: 1em;
+        min-height: 40px;
+        height: 40px;
+      }
+      .actions-row {
+        gap: 1vw;
+      }
+      .copyright-footer {
+        font-size: 0.85em;
+      }
+      .flying-heart {
+        font-size: 2em;
+        bottom: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>THỨ TỰ PHÉP TÍNH - TOÁN 6</h1>
+    <div class="timer" id="timer">Thời gian làm bài: 00:00</div>
+    <div class="stats" id="stats">
+      Tổng số câu: <span id="total">0</span> |
+      Đúng: <span id="correct">0</span> |
+      Sai: <span id="wrong">0</span> |
+      Tỷ lệ đúng: <span id="ratio">0%</span>
+    </div>
+    <div class="final-report" id="finalReport"></div>
+    <div class="question-area" id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="solution" id="solution"></div>
+    <div class="actions">
+      <div class="actions-row">
+        <button class="action-btn" id="nextBtn">Câu tiếp theo</button>
+        <button class="action-btn" id="checkBtn">Kiểm tra kết quả</button>
+      </div>
+      <div class="actions-row">
+        <button class="action-btn" id="resetBtn">Làm lại từ đầu</button>
+        <button class="action-btn" id="submitBtn">Nộp bài</button>
+      </div>
+    </div>
+  </div>
+  <div class="copyright-footer">
+    Thiết kế: ThiệpHạnh-Đoan Hùng 2025
+  </div>
+  <script>
+    const superscriptMap = {0:"⁰",1:"¹",2:"²",3:"³",4:"⁴",5:"⁵",6:"⁶",7:"⁷",8:"⁸",9:"⁹"};
+    function toSuperscript(num) {
+      return String(num).split('').map(d => superscriptMap[d]||d).join('');
+    }
+
+    let questionsUsed = new Set();
+    let startTime, timerInterval;
+    let total = 0, correct = 0, wrong = 0;
+    let currentQ = null;
+    let selected = null;
+    let lastQKey = null;
+    let stopped = false;
+
+    function randomInt(a, b) {
+      return Math.floor(Math.random() * (b - a + 1)) + a;
+    }
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        let j = randomInt(0, i);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Đảm bảo không âm và chia hết
+    function generateQuestion() {
+      let types = [
+        "addsub", "muldiv", "mix", "mixpow", 
+        "parentheses", "word"
+      ];
+      let type = types[randomInt(0, types.length-1)];
+
+      let q, solution, choices, ansIdx;
+      let key = "";
+      let maxRetry = 20, retry = 0;
+
+      if (type === "addsub") {
+        let a, b, c, op1, op2, expr, res;
+        do {
+          a = randomInt(30,200); b = randomInt(10,99); c = randomInt(5,60);
+          op1 = Math.random()>0.5?"+":"-";
+          op2 = Math.random()>0.5?"+":"-";
+          expr = `${a} ${op1} ${b} ${op2} ${c}`;
+          res = eval(`${a}${op1}${b}${op2}${c}`);
+          retry++;
+        } while ((res < 0) && retry < maxRetry);
+        if(res < 0) res = Math.abs(res); // fallback
+        key = `addsub:${expr}`;
+        choices = [
+          res,
+          Math.max(res + randomInt(-10,10), 0),
+          Math.max(res + randomInt(-20,20), 0),
+          Math.max(res + randomInt(-5,5), 0)
+        ];
+        choices = choices.map((x,i,arr)=>arr.indexOf(x)===i?x:x+3);
+        choices = shuffle(choices);
+        ansIdx = choices.indexOf(res);
+        solution = `Thực hiện theo thứ tự từ trái sang phải: (${a} ${op1} ${b}) ${op2} ${c} = ${res}`;
+        q = `Tính giá trị biểu thức: <b>${expr}</b>`;
+      } else if (type === "muldiv") {
+        let a, b, c, op1, op2, expr, res;
+        do {
+          op1 = Math.random()>0.5?"×":"÷";
+          op2 = Math.random()>0.5?"×":"÷";
+          if (op1==="÷") {
+            b = randomInt(2,10); a = randomInt(2,15) * b; c = randomInt(2,5);
+            expr = `${a} ÷ ${b} ${op2} ${c}`;
+            res = (a/b);
+            if(op2==="×") res *= c; else res = Math.floor(res/c);
+          } else {
+            a = randomInt(2,15); b = randomInt(2,10); c = randomInt(2,5);
+            expr = `${a} × ${b} ${op2} ${c}`;
+            res = a*b;
+            if(op2==="×") res *= c; else res = Math.floor(res/c);
+          }
+          retry++;
+        } while ((res < 0 || !Number.isInteger(res)) && retry < maxRetry);
+        if(res < 0) res = Math.abs(res);
+        key = `muldiv:${expr}`;
+        choices = [
+          res,
+          Math.max(res + randomInt(-5,5), 0),
+          Math.max(res + randomInt(-10,10), 0),
+          Math.max(res + randomInt(-2,2), 0)
+        ];
+        choices = choices.map((x,i,arr)=>arr.indexOf(x)===i?x:x+3);
+        choices = shuffle(choices);
+        ansIdx = choices.indexOf(res);
+        solution = `Thực hiện nhân chia theo thứ tự từ trái sang phải: ${expr} = ${res}`;
+        q = `Tính giá trị biểu thức: <b>${expr}</b>`;
+      } else if (type === "mix") {
+        let a, b, c, d, expr, res;
+        do {
+          a = randomInt(10,50); b = randomInt(2,8); c = randomInt(2,8); d = randomInt(2,8);
+          expr = `${a} + ${b} × ${c} - ${d}`;
+          res = a + b*c - d;
+          retry++;
+        } while ((res < 0) && retry < maxRetry);
+        if(res < 0) res = Math.abs(res);
+        key = `mix:${expr}`;
+        choices = [
+          res,
+          Math.max(res + randomInt(-10,10), 0),
+          Math.max(res + randomInt(-5,5), 0),
+          Math.max(res + randomInt(-7,7), 0)
+        ];
+        choices = choices.map((x,i,arr)=>arr.indexOf(x)===i?x:x+2);
+        choices = shuffle(choices);
+        ansIdx = choices.indexOf(res);
+        solution = `Nhân trước, cộng trừ sau: ${b} × ${c} = ${b*c}; ${a} + ${b*c} - ${d} = ${res}`;
+        q = `Tính giá trị biểu thức: <b>${expr}</b>`;
+      } else if (type === "mixpow") {
+        let a, m, b, c, expr, pow, res;
+        do {
+          a = randomInt(2,6); m = randomInt(2,3); b = randomInt(2,5); c = randomInt(2,5);
+          expr = `${a}${toSuperscript(m)} × ${b} + ${c}`;
+          pow = Math.pow(a,m);
+          res = pow * b + c;
+          retry++;
+        } while ((res < 0) && retry < maxRetry);
+        key = `mixpow:${expr}`;
+        choices = [
+          res,
+          Math.max(res + randomInt(-10,10), 0),
+          Math.max(res + randomInt(-5,5), 0),
+          Math.max(res + randomInt(-2,2), 0)
+        ];
+        choices = choices.map((x,i,arr)=>arr.indexOf(x)===i?x:x+4);
+        choices = shuffle(choices);
+        ansIdx = choices.indexOf(res);
+        solution = `Tính lũy thừa trước: ${a}${toSuperscript(m)} = ${pow}; sau đó nhân với ${b}: ${pow}×${b}=${pow*b}; cuối cùng cộng ${c}: ${pow*b}+${c}=${res}`;
+        q = `Tính giá trị biểu thức: <b>${expr}</b>`;
+      } else if (type === "parentheses") {
+        let a, b, c, d, expr, res;
+        do {
+          a = randomInt(5,30); b = randomInt(2,8); c = randomInt(2,8); d = randomInt(2,8);
+          expr = `(${a} + ${b}) × [${c} - ${d}]`;
+          res = (a+b)*(c-d);
+          retry++;
+        } while ((res < 0) && retry < maxRetry);
+        if(res < 0) res = Math.abs(res);
+        key = `parentheses:${expr}`;
+        choices = [
+          res,
+          Math.max(res + randomInt(-10,10), 0),
+          Math.max(res + randomInt(-5,5), 0),
+          Math.max(res + randomInt(-2,2), 0)
+        ];
+        choices = choices.map((x,i,arr)=>arr.indexOf(x)===i?x:x+5);
+        choices = shuffle(choices);
+        ansIdx = choices.indexOf(res);
+        solution = `Tính trong ngoặc trước: (${a}+${b})=${a+b}, [${c}-${d}]=${c-d}; rồi nhân: ${a+b}×${c-d}=${res}`;
+        q = `Tính giá trị biểu thức: <b>${expr}</b>`;
+      } else if (type === "word") {
+        let x, y, z, op, res, expr;
+        do {
+          x = randomInt(5,20); y=randomInt(2,10); z=randomInt(2,10);
+          op = Math.random()>0.5?"×":"÷";
+          if(op==="×") {
+            res = x*y+z;
+            expr = `${x} × ${y} + ${z}`;
+          } else {
+            res = x*y;
+            let zDiv = randomInt(2,Math.max(2,res/2));
+            while(res % zDiv !== 0 || res/zDiv < 0) zDiv = randomInt(2,Math.max(2,res/2));
+            expr = `${x} × ${y} ÷ ${zDiv}`;
+            z = zDiv;
+            res = Math.floor(x*y/z);
+          }
+          retry++;
+        } while ((res < 0 || !Number.isInteger(res)) && retry < maxRetry);
+        let keyWord = `word:${expr}`;
+        key = keyWord;
+        let qtext, sol;
+        if(op==="×") {
+          qtext = `Một cửa hàng có ${x} hộp, mỗi hộp có ${y} cái bánh. Sau đó nhập thêm ${z} cái bánh nữa. Hỏi cửa hàng có tất cả bao nhiêu cái bánh?`;
+          sol = `Số bánh ban đầu: ${x}×${y}=${x*y}; tổng cộng: ${x*y}+${z}=${res}`;
+        } else {
+          qtext = `Một lớp có ${x} tổ, mỗi tổ có ${y} học sinh. Các học sinh chia đều vào ${z} nhóm. Hỏi mỗi nhóm có bao nhiêu học sinh? (Chia hết)`;
+          sol = `Tổng số học sinh: ${x}×${y}=${x*y}; mỗi nhóm: ${x*y}÷${z}=${res}`;
+        }
+        choices = [
+          res,
+          Math.max(res + randomInt(-5,5), 0),
+          Math.max(res + randomInt(-2,2), 0),
+          Math.max(res + randomInt(-10,10), 0)
+        ];
+        choices = choices.map((x,i,arr)=>arr.indexOf(x)===i?x:x+3);
+        choices = shuffle(choices);
+        ansIdx = choices.indexOf(res);
+        solution = sol;
+        q = qtext;
+      }
+
+      if (questionsUsed.has(key)) {
+        return generateQuestion();
+      }
+      questionsUsed.add(key);
+      lastQKey = key;
+
+      return {
+        question: q,
+        choices: choices,
+        answer: ansIdx,
+        solution: solution
+      };
+    }
+
+    function renderQuestion() {
+      if(stopped) return;
+      currentQ = generateQuestion();
+      selected = null;
+      document.getElementById("question").innerHTML = currentQ.question;
+      let opts = ['A', 'B', 'C', 'D'];
+      let html = '';
+      for(let i=0;i<4;i++) {
+        html += `<button class="option-btn" id="opt${i}">${opts[i]}. ${currentQ.choices[i]}</button>`;
+      }
+      document.getElementById("options").innerHTML = html;
+      for(let i=0;i<4;i++) {
+        document.getElementById("opt"+i).onclick = function() {
+          if(!stopped) selectOption(i);
+        }
+      }
+      document.getElementById("solution").style.display = "none";
+      document.getElementById("solution").innerHTML = "";
+      document.getElementById("checkBtn").disabled = false;
+      document.getElementById("nextBtn").disabled = true;
+      document.getElementById("resetBtn").disabled = false;
+      document.getElementById("submitBtn").disabled = false;
+      document.getElementById("finalReport").style.display = "none";
+
+      updateStats();
+    }
+
+    function selectOption(i) {
+      selected = i;
+      for(let j=0;j<4;j++) {
+        document.getElementById("opt"+j).classList.remove("selected");
+      }
+      document.getElementById("opt"+i).classList.add("selected");
+    }
+
+    function checkAnswer() {
+      if(selected === null) return alert("Bạn chưa chọn phương án!");
+      total++;
+      if(selected === currentQ.answer) {
+        correct++;
+        showSolution(true);
+        showFlyingHeart();
+      } else {
+        wrong++;
+        showSolution(false);
+      }
+      document.getElementById("checkBtn").disabled = true;
+      document.getElementById("nextBtn").disabled = false;
+      updateStats();
+    }
+
+    function showSolution(isCorrect) {
+      let sol = `<b>Đáp án: ${["A","B","C","D"][currentQ.answer]}</b><br>${currentQ.solution}`;
+      if(isCorrect){
+        sol += ' <span class="heart">❤️</span>';
+      }else{
+        sol += ' <span class="sadface">😢</span>';
+      }
+      document.getElementById("solution").innerHTML = sol;
+      document.getElementById("solution").style.display = "block";
+    }
+
+    // Tim bay lên khi đúng - hiệu ứng mượt mà
+    function showFlyingHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'flying-heart';
+      heart.textContent = '❤️';
+      document.body.appendChild(heart);
+      setTimeout(() => {
+        heart.remove();
+      }, 1700);
+    }
+
+    function updateStats() {
+      document.getElementById("total").textContent = total;
+      document.getElementById("correct").textContent = correct;
+      document.getElementById("wrong").textContent = wrong;
+      let ratio = total > 0 ? Math.round(correct/total*100) : 0;
+      document.getElementById("ratio").textContent = ratio + "%";
+    }
+
+    function nextQuestion() {
+      if(stopped) return;
+      renderQuestion();
+    }
+
+    function resetAll() {
+      total = 0; correct = 0; wrong = 0;
+      questionsUsed.clear();
+      stopped = false;
+      renderQuestion();
+      if(timerInterval) clearInterval(timerInterval);
+      startTime = Date.now();
+      timerInterval = setInterval(updateTimer, 1000);
+      updateTimer();
+      document.getElementById("submitBtn").disabled = false;
+    }
+
+    function updateTimer() {
+      if(stopped) return;
+      let now = Date.now();
+      let sec = Math.floor((now-startTime)/1000);
+      let min = Math.floor(sec/60);
+      sec = sec%60;
+      document.getElementById("timer").textContent =
+        `Thời gian làm bài: ${min.toString().padStart(2,"0")}:${sec.toString().padStart(2,"0")}`;
+    }
+
+    function submitTest() {
+      stopped = true;
+      if(timerInterval) clearInterval(timerInterval);
+      document.getElementById("checkBtn").disabled = true;
+      document.getElementById("nextBtn").disabled = true;
+      document.getElementById("resetBtn").disabled = false;
+      document.getElementById("submitBtn").disabled = true;
+      document.getElementById("solution").style.display = "none";
+      document.getElementById("options").innerHTML = "";
+      document.getElementById("question").innerHTML = "<b>Bạn đã nộp bài.</b>";
+      let minsec = document.getElementById("timer").textContent.replace("Thời gian làm bài: ","");
+      let report = `
+        <b>Kết quả làm bài:</b><br>
+        Tổng số câu: <b>${total}</b> <br>
+        Số câu đúng: <b style="color:green">${correct}</b> <br>
+        Số câu sai: <b style="color:red">${wrong}</b> <br>
+        Tỷ lệ đúng: <b>${total>0?Math.round(correct/total*100):0}%</b> <br>
+        Thời gian làm bài: <b>${minsec}</b><br>
+        ${correct>wrong?'<span class="heart">❤️</span>':'<span class="sadface">😢</span>'}
+      `;
+      document.getElementById("finalReport").innerHTML = report;
+      document.getElementById("finalReport").style.display = "block";
+    }
+
+    document.getElementById("nextBtn").onclick = nextQuestion;
+    document.getElementById("checkBtn").onclick = checkAnswer;
+    document.getElementById("resetBtn").onclick = resetAll;
+    document.getElementById("submitBtn").onclick = submitTest;
+
+    // Khởi động lần đầu
+    resetAll();
+
+    // Hỗ trợ xoay màn hình trên iPhone
+    window.addEventListener('orientationchange', () => {
+      setTimeout(()=>window.scrollTo(0,1), 100);
+    });
+  </script>
+</body>
+</html>
